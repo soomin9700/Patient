@@ -1,0 +1,1 @@
+<h1>Compteur de session : ${compteur}</h1>
