@@ -44,4 +44,36 @@ public class PatientRepository {
 
         return patients;
     }
+
+
+     // CREATE
+    public void save(Patient p) throws SQLException {
+
+        String sql = """
+            INSERT INTO Patient
+            (nom, prenom, date_naissance, sexe, adresse, etat_civil)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """;
+
+        try (Connection con = Connexion.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, p.getNom());
+            ps.setString(2, p.getPrenom());
+
+            if (p.getDateNaissance() != null) {
+                ps.setDate(3, new java.sql.Date(
+                    p.getDateNaissance().getTime()
+                ));
+            } else {
+                ps.setNull(3, Types.DATE);
+            }
+
+            ps.setString(4, p.getSexe());
+            ps.setString(5, p.getAdresse());
+            ps.setString(6, p.getEtat_civil());
+
+            ps.executeUpdate();
+        }
+    }
 }

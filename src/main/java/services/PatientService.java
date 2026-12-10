@@ -15,4 +15,18 @@ public class PatientService {
     public List<Patient> lister() throws SQLException {
         return repository.findAll();
     }
+
+    // CREATE
+    public void ajouter(Patient p) throws SQLException {
+
+        if (p.getNom() == null || p.getNom().isBlank()) {
+            throw new IllegalArgumentException("Le nom est obligatoire");
+        }
+
+        if (p.getSexe() != null && !p.getSexe().equals("M") && !p.getSexe().equals("F")) {
+            throw new IllegalArgumentException("Sexe invalide");
+        }
+
+        repository.save(p);
+    }
 }
