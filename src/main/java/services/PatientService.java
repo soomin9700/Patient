@@ -29,4 +29,50 @@ public class PatientService {
 
         repository.save(p);
     }
+
+    // READ : un patient
+    public Patient trouver(int id) throws SQLException {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID invalide");
+        }
+
+        return repository.findById(id);
+    }
+
+    // UPDATE
+    public void modifier(Patient p) throws SQLException {
+
+        if (p.getId() <= 0) {
+            throw new IllegalArgumentException("ID invalide");
+        }
+
+        if (p.getNom() == null || p.getNom().isBlank()) {
+            throw new IllegalArgumentException("Le nom est obligatoire");
+        }
+
+        Patient existant = repository.findById(p.getId());
+
+        if (existant == null) {
+            throw new IllegalArgumentException("Patient introuvable");
+        }
+
+        repository.update(p);
+    }
+
+    // DELETE
+    public void supprimer(int id) throws SQLException {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID invalide");
+        }
+
+        Patient existant = repository.findById(id);
+
+        if (existant == null) {
+            throw new IllegalArgumentException("Patient introuvable");
+        }
+
+        repository.delete(id);
+    }
 }

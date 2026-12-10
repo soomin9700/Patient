@@ -76,4 +76,91 @@ public class PatientRepository {
             ps.executeUpdate();
         }
     }
+
+    // READ : récupérer un patient par son ID
+    public Patient findById(int id) throws SQLException {
+
+        String sql = "SELECT * FROM Patient WHERE id = ?";
+
+        try (Connection con = Connexion.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    Patient p = new Patient();
+
+                    p.setId(rs.getInt("id"));
+                    p.setNom(rs.getString("nom"));
+                    p.setPrenom(rs.getString("prenom"));
+
+                    java.sql.Date date = rs.getDate("date_naissance");
+
+                    if (date != null) {
+                        p.setDateNaissance(
+                            new java.util.Date(date.getTime())
+                        );
+                    }
+
+                    p.setSexe(rs.getString("sexe"));
+                    p.setAdresse(rs.getString("adresse"));
+                    p.setEtatCivil(rs.getString("etat_civil"));
+
+                    return p;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // UPDATE
+    public void update(Patient p) throws SQLException {
+
+        String sql = """
+            UPDATE Patient
+            SET nom = ?, prenom = ?, date_naissance = ?,
+                sexe = ?, adresse = ?, etat_civil = ?
+            WHERE id = ?
+        """;
+
+        try (Connection con = Connexion.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, p.getNom());
+            ps.setString(2, p.getPrenom());
+
+            if (p.getDateNaissance() != null) {
+                ps.setDate(3, new java.sql.Date(
+                    p.getDateNaissance().getTime()
+                ));
+            } else {
+                ps.setNull(3, Types.DATE);
+            }
+
+            ps.setString(4, p.getSexe());
+            ps.setString(5, p.getAdresse());
+            ps.setString(6, p.getEtatCivil());
+            ps.setInt(7, p.getId());
+
+            ps.executeUpdate();
+        }
+    }
+
+    // DELETE
+    public void delete(int id) throws SQLException {
+
+        String sql = "DELETE FROM Patient WHERE id = ?";
+
+        try (Connection con = Connexion.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+
+            ps.executeUpdate();
+        }
+    }
 }
