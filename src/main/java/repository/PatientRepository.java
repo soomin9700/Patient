@@ -107,7 +107,7 @@ public class PatientRepository {
 
                     p.setSexe(rs.getString("sexe"));
                     p.setAdresse(rs.getString("adresse"));
-                    p.setEtatCivil(rs.getString("etat_civil"));
+                    p.setEtat_civil(rs.getString("etat_civil"));
 
                     return p;
                 }
@@ -143,7 +143,7 @@ public class PatientRepository {
 
             ps.setString(4, p.getSexe());
             ps.setString(5, p.getAdresse());
-            ps.setString(6, p.getEtatCivil());
+            ps.setString(6, p.getEtat_civil());
             ps.setInt(7, p.getId());
 
             ps.executeUpdate();

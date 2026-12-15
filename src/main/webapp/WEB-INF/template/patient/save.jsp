@@ -104,7 +104,7 @@
             <label>État civil :</label>
             <input type="text"
                    name="etatCivil"
-                   value="<%= modification ? esc(patient.getEtatCivil()) : "" %>"
+                   value="<%= modification ? esc(patient.getEtat_civil()) : "" %>"
                    maxlength="50">
         </div>
 

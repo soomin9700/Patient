@@ -41,7 +41,7 @@
         <p><strong>Date de naissance :</strong> <%= dateNaissance %></p>
         <p><strong>Sexe :</strong> <%= esc(patient.getSexe()) %></p>
         <p><strong>Adresse :</strong> <%= esc(patient.getAdresse()) %></p>
-        <p><strong>État civil :</strong> <%= esc(patient.getEtatCivil()) %></p>
+        <p><strong>État civil :</strong> <%= esc(patient.getEtat_civil()) %></p>
 
         <a href="${pageContext.request.contextPath}/patient/edit?id=<%= patient.getId() %>">
             Modifier
