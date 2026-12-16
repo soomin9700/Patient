@@ -1,22 +1,16 @@
 
-from services.patient_service import get_all_patients
+from services.qrcode_service import generate_patient_qrcode
 
 
 def main():
-    try:
-        patients = get_all_patients()
+    patient_id = 2
 
-        print(f"Nombre de patients récupérés : {len(patients)}")
+    created = generate_patient_qrcode(patient_id)
 
-        for patient in patients:
-            print(
-                f"ID : {patient['id']} | "
-                f"Nom : {patient['nom']} | "
-                f"Prénom : {patient['prenom']}"
-            )
-
-    except RuntimeError as e:
-        print(e)
+    if created:
+        print(f"QR Code créé pour le patient {patient_id}")
+    else:
+        print(f"QR Code déjà existant pour le patient {patient_id}")
 
 
 if __name__ == "__main__":
