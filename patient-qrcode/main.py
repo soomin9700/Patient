@@ -1,24 +1,22 @@
 
-import requests
-from config import API_URL
+from services.patient_service import get_all_patients
 
 
 def main():
     try:
-        response = requests.get(API_URL, timeout=10)
+        patients = get_all_patients()
 
-        response.raise_for_status()
+        print(f"Nombre de patients récupérés : {len(patients)}")
 
-        print("Connexion à l'API réussie !")
-        print("Réponse JSON :")
+        for patient in patients:
+            print(
+                f"ID : {patient['id']} | "
+                f"Nom : {patient['nom']} | "
+                f"Prénom : {patient['prenom']}"
+            )
 
-        print(response.json())
-
-    except requests.exceptions.RequestException as e:
-        print(f"Erreur lors de l'appel API : {e}")
-
-    except ValueError:
-        print("La réponse reçue n'est pas un JSON valide.")
+    except RuntimeError as e:
+        print(e)
 
 
 if __name__ == "__main__":
